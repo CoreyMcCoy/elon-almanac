@@ -41,7 +41,7 @@ If a deployment reports `FUNCTION_INVOCATION_FAILED` with `ReferenceError: docum
 
 ## Update the research
 
-Company dossiers, questions, chart data and field notes are stored in `content.json`. Chapters, historical ventures, prediction assessments, the expanded timeline and relationship map are stored in `research.json`. Sources from both files are combined in the sourcebook. The timeline in `research.json` replaces the earlier timeline at runtime. This is a manual, curated update workflow. There is no automatic news collection, scheduled refresh, quote provider or simulated live feed.
+Company dossiers, questions, chart data and field notes are stored in `content.json`. Chapters, historical ventures, prediction assessments, the expanded timeline and relationship map are stored in `research.json`. Sources from both files are combined in the sourcebook. The timeline in `research.json` replaces the earlier timeline at runtime. This is a manual, curated update workflow. There is no automatic news collection or scheduled research refresh. Stock quotes come separately from a third-party widget (see [Market data boundary](#market-data-boundary)).
 
 1. Open the authoritative source and read the specific announcement, filing or agency record.
 2. Add or update a source under `sources` with its URL, publisher, title, record type and date. Use a publication date when known. For undated living pages, the displayed date is the access/review date. Do not invent a publication date.
@@ -54,7 +54,13 @@ The original annual chart data is from page 8 of Tesla's fourth-quarter and full
 
 ## Market data boundary
 
-The market strip lists TSLA and SPCX based on checked company investor records. No market price API is connected. It displays “Quote unavailable” and no price timestamp. It never fabricates quotes, returns or intraday chart movements. A future quote integration must supply exchange, symbol, price, currency, as-of time, delay status and an explicit failure/stale-data state. Do not expose a provider secret in browser JavaScript.
+The market strip shows TSLA and SPCX, chosen from checked company investor records, using TradingView's ticker tape widget in `index.html`. The browser loads the widget and its prices from TradingView, so the strip needs an internet connection. No API key or backend is involved.
+
+- Quotes may be delayed; the widget marks delayed symbols with a “D”. Do not describe them as live.
+- TradingView draws the quotes and controls their content, including any loading or failure state. The almanac does not read, store or verify the prices.
+- Keep the “Ticker tape by TradingView” attribution visible, as TradingView's terms require for its free widgets.
+- To change the symbols, edit the `symbols` attribute on `<tv-ticker-tape>`.
+- A replacement with a custom quote integration must supply exchange, symbol, price, currency, as-of time, delay status and an explicit failure/stale-data state. Do not expose a provider secret in browser JavaScript.
 
 ## Sources and imagery
 
@@ -62,7 +68,7 @@ All research sources are available in the site's Sourcebook and in the two resea
 
 https://www.nasa.gov/wp-content/uploads/2020/05/49952758832_376bd0b7d2_k.jpg
 
-The orbital visual is CSS illustration, not a rendering of actual live satellites. Fonts load from Google Fonts, with system fallbacks if offline. The image and application assets are local.
+The orbital visual is CSS illustration, not a rendering of actual live satellites. Fonts load from Google Fonts, with system fallbacks if offline. The image and application assets are local; the ticker tape widget is loaded from TradingView.
 
 ## Status
 
