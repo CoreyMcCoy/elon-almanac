@@ -40,15 +40,19 @@
       </button>
     </header>
     <div class="market">
-      <span class="eyebrow"><i class="dot"></i> MARKET WATCH</span
-      ><a href="https://ir.tesla.com/" target="_blank" rel="noopener"
-        >TSLA <span>TESLA</span> <b>—</b> <small>Quote unavailable</small></a
-      ><a
-        href="https://ir.spacex.com/faqs-and-contact/"
-        target="_blank"
-        rel="noopener"
-        >SPCX <span>SPACEX</span> <b>—</b> <small>Quote unavailable</small></a
-      ><span class="market-note">No price feed connected · Quote time: —</span>
+      <span class="eyebrow"><i class="dot"></i> MARKET WATCH</span>
+      <div
+        role="region"
+        aria-label="Market quotes"
+        tabindex="0"
+        style="flex: 1; min-width: 0; overflow-x: auto"
+      >
+        <div style="min-width: 540px">
+          <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
+
+          <tv-ticker-tape symbols="NASDAQ:TSLA,NASDAQ:SPCX" hide-chart item-size="compact" theme="dark" transparent></tv-ticker-tape>
+        </div>
+      </div>
     </div>
     <main id="main">
       <section class="hero">
